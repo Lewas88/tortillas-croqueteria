@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { HashRouter, Route, Routes } from "react-router";
 import { useLocation } from "react-router-dom";
 import Home from "./views/Home";
 import { SoundProvider, useSound } from "./providers/SoundProvider";
@@ -26,9 +26,9 @@ function App() {
 
     useEffect(() => {
       if (location.pathname === "/" || location.pathname === "/home") {
-        setMusicSrc("/assets/music/menu.mp3");
+        setMusicSrc("assets/music/menu.mp3");
       } else {
-        setMusicSrc("/assets/music/game.mp3");
+        setMusicSrc("assets/music/game.mp3");
       }
     }, [location.pathname]);
 
@@ -40,7 +40,7 @@ function App() {
       <SoundProvider>
         <SettingsProvider>
           <DndProvider backend={isTouchDevice() ? TouchBackend : HTML5Backend}>
-            <BrowserRouter>
+            <HashRouter>
             <RouteAwareMusic/> 
               <Routes>
                 <Route index element={<Home />} />
@@ -52,7 +52,7 @@ function App() {
                   <Route path="emplatado" element={<EmplatadoStation />} />
                 </Route>
               </Routes>
-            </BrowserRouter>
+            </HashRouter>
           </DndProvider>
         </SettingsProvider>
       </SoundProvider>

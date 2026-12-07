@@ -62,7 +62,7 @@ function Home() {
           <Col>
             <img
               className="title"
-              src="/images/logoInicio.gif" // Ruta de tu GIF
+              src="images/logoInicio.gif" // Ruta de tu GIF
               alt="GIF de animación"
             />
             <Container className="main-menu">

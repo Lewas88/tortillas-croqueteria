@@ -116,13 +116,13 @@ function EmplatadoStation() {
       <img
         alt = "Bote de salsa ketchup"
         className="emplatado-ketchup"
-        src="/images/ketchup.png"
+        src="images/ketchup.png"
         onMouseDown={() => {
           playEffectByName("sauce");
           const newCroqPlato = { ...croqPlato };
           newCroqPlato["salsa"] = {
             enPlato: true,
-            img: "/images/ketchupPlato.png",
+            img: "images/ketchupPlato.png",
             alt: "Pegote de salsa ketchup"
           };
           setCroqPlato(newCroqPlato);
@@ -137,13 +137,13 @@ function EmplatadoStation() {
       <img
         alt = "Bote de salsa mayonesa"
         className="emplatado-mayonesa"
-        src="/images/mayonesa.png"
+        src="images/mayonesa.png"
         onMouseDown={() => {
           playEffectByName("sauce");
           const newCroqPlato = { ...croqPlato };
           newCroqPlato["salsa"] = {
             enPlato: true,
-            img: "/images/mayonesaPlato.png",
+            img: "images/mayonesaPlato.png",
             alt: "Pegote de salsa mayonesa"
           };
           setCroqPlato(newCroqPlato);
@@ -158,13 +158,13 @@ function EmplatadoStation() {
       <img
         alt = "Bote de salsa alioli"
         className="emplatado-alioli"
-        src="/images/alioli.png"
+        src="images/alioli.png"
         onMouseDown={() => {
           playEffectByName("sauce");
           const newCroqPlato = { ...croqPlato };
           newCroqPlato["salsa"] = {
             enPlato: true,
-            img: "/images/alioliPlato.png",
+            img: "images/alioliPlato.png",
             alt: "Pegote de salsa alioli"
           };
           setCroqPlato(newCroqPlato);
@@ -186,16 +186,16 @@ function EmplatadoStation() {
       let img;
       let alt;
       if (obj.estadoIndex === 0) {
-        img = "/images/croquetaBechamel.png";
+        img = "images/croquetaBechamel.png";
         alt = "Croqueta de bechamel sin rebozar";
       } else if (obj.estadoIndex === 1) {
-        img = "/images/croquetaCruda.png";
+        img = "images/croquetaCruda.png";
         alt = "Croqueta cruda";
       } else if (obj.estadoIndex === 2) {
-        img = "/images/croquetasBien.png";
+        img = "images/croquetasBien.png";
         alt = "Croqueta hecha correctamente";
       } else if (obj.estadoIndex === 3) {
-        img = "/images/croquetasQuemada.png";
+        img = "images/croquetasQuemada.png";
         alt = "Croqueta bien quemada";
       }
 
@@ -258,7 +258,7 @@ function EmplatadoStation() {
             <tr>
               <td>Relleno</td>
               <td>{JSON.parse(localStorage.getItem('pedido'))["relleno"]["nombre"]}</td>
-              <td>{localStorage.getItem('ingrediente').charAt(0).toUpperCase() + localStorage.getItem('ingrediente').slice(1).toLowerCase()}</td>
+              <td>{(() => { const ing = localStorage.getItem('ingrediente') || '-'; return ing.charAt(0).toUpperCase() + ing.slice(1).toLowerCase(); })()}</td>
               <td>{calcularPuntuaciones(croqEnPlatoCount).puntIngrediente}</td>
             </tr>
           </tbody>
@@ -289,9 +289,9 @@ function EmplatadoStation() {
     let puntTiempoFritura = 0;
     let cantidadCroquetasCoccionBien = 0;
     let coccion = JSON.parse(localStorage.getItem('pedido'))["tiemposcoccion"]["img"];
-    coccion = coccion.substring(8, coccion.length - 4);
+    coccion = coccion.substring(coccion.lastIndexOf("/") + 1, coccion.length - 4);
     
-    JSON.parse(localStorage.getItem('croquetasListas')).forEach((croqueta) => {
+    (JSON.parse(localStorage.getItem('croquetasListas')) || []).forEach((croqueta) => {
       let estado = croqueta["estadoIndex"];
       switch (coccion) {
         case "croquetasBien":
@@ -313,7 +313,7 @@ function EmplatadoStation() {
           }
       }
     });
-    puntTiempoFritura /= JSON.parse(localStorage.getItem('croquetasListas')).length;
+    puntTiempoFritura /= (JSON.parse(localStorage.getItem('croquetasListas')) || []).length || 1;
 
     let puntIngrediente = 0;
     let ingredientePedido = localStorage.getItem('ingrediente');
@@ -366,12 +366,14 @@ function EmplatadoStation() {
 
     if (match && match.length > 1) {
       const some_id = match[1];
-      window.location.href = `/game/${some_id}/caja`;
+      window.location.hash = `/game/${some_id}/caja`;
+      window.location.reload();
     }
   }
 
   function getTiempoCoccionPedidoName() {
-    let tiempoCoccion = JSON.parse(localStorage.getItem('pedido'))["tiemposcoccion"]["img"].substring(17, JSON.parse(localStorage.getItem('pedido'))["tiemposcoccion"]["img"].length - 4);
+    const imgCoccion = JSON.parse(localStorage.getItem('pedido'))["tiemposcoccion"]["img"];
+    let tiempoCoccion = imgCoccion.substring(imgCoccion.lastIndexOf("/") + 1 + "croquetas".length, imgCoccion.length - 4);
     return tiempoCoccion.charAt(0).toUpperCase() + tiempoCoccion.slice(1).toLowerCase();
   }
 }

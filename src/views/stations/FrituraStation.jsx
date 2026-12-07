@@ -194,7 +194,7 @@ function FrituraStation() {
         }}
       >
         <img
-          src="/images/croquetaPan.PNG"
+          src="images/croquetaPan.PNG"
           alt={`Croqueta fase ${c.fase}`}
           style={{ width: "80%", height: "auto" }}
         />
@@ -220,7 +220,7 @@ function FrituraStation() {
     cajas.map((_, index) => {
       const fase = fasesFreidoras[index];
       const imagen =
-        fase === 0 ? "/images/freidoraIdle.png" : fase === 1 ? "/images/freidoraUsada.png" : "/images/freidoraUsada.png";
+        fase === 0 ? "images/freidoraIdle.png" : fase === 1 ? "images/freidoraUsada.png" : "images/freidoraUsada.png";
 
       return (
         <div key={`freidora-${index}`} className="freidora-contenedor">
@@ -229,13 +229,13 @@ function FrituraStation() {
             <div className="contenedor-freidora">
               <div className="contenedor-freidora-imagen-wrapper">
                 <img
-                  src="/images/estadoCroquetaEspacio.png"
+                  src="images/estadoCroquetaEspacio.png"
                   alt="contenedor"
                   className="contenedor-freidora-imagen"
                 />
                 {croquetaDentro[index] && (
                   <img
-                    src={`/images/${estadosCroqueta[croquetaDentro[index].estadoIndex]}`}
+                    src={`images/${estadosCroqueta[croquetaDentro[index].estadoIndex]}`}
                     alt="croqueta en freidora"
                     className="croqueta-en-freidora"
                   />
@@ -315,7 +315,7 @@ function FrituraStation() {
     croquetasServidas.map((c, idx) => (
       <img
         key={`servida-${c.id}-${idx}`}
-        src={`/images/${estadosCroqueta[c.estadoIndex]}`}
+        src={`images/${estadosCroqueta[c.estadoIndex]}`}
         alt={`Croqueta servida estado ${c.estadoIndex}`}
         className="croqueta-servida"
       />

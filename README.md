@@ -1,68 +1,54 @@
-# Grupo H - Proyecto de Tortilla's Croqueteria en Web
-## Roles
-CEO - Alexander Roldán Palomino - alexanderroldanpalomino@uma.es\
-CTO - Daniel Linares Bernal - dalibexyt@gmail.com\
-CIO - Pablo Ortega Serapio - pablito@uma.es\
-COO - Janine Bernadeth Olegario Laguit - olegariojanine29@uma.es\
-CXO - Julián David Lemus Rubiano - lemaprieto@uma.es\
+# 🥘 Tortilla's Croquetería
 
-## Descripción
-Este proyecto consiste en el desarrollo de un juego estilo Papa's Pizzeria basado en tecnologías web. Para el FrontEnd usaremos HTML/CSS/JS y para el BackEnd usaremos Java.\
-https://www.canva.com/design/DAGhbS7dFo8/Odgs8ydsZt0dURPL39teMw/edit?utm_content=DAGhbS7dFo8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton \
-https://docs.google.com/document/d/1Wi3weYxY_Q-9V_-dpc2TQDi9FFxuK7AqWDOduttwbSc/edit?tab=t.0
-***
+A time-management cooking game for the browser: customers walk in and order croquettes, and you run every station of the kitchen to make them just right, from the béchamel to the plate.
 
-# Setup
+### ▶️ [Play it in your browser](https://lewas88.github.io/tortillas-croqueteria/)
 
-## 📋 Pre-requisitos
+Built by a team of five for the *Interfaces* course at the University of Málaga. Works on desktop and mobile.
 
-Antes de comenzar, asegúrate de tener instalado lo siguiente:
+![Home screen](docs/screenshots/home.jpg)
 
-- [Node.js](https://nodejs.org/) (versión recomendada: LTS)
+## 🎮 How to play
 
-Puedes verificar si Node.js está instalado ejecutando en tu terminal:
+Each customer orders a number of croquettes with a filling, a frying time and a sauce. Prepare the order station by station:
 
-```bash
-node -v
-```
+1. **Counter:** take the customer's order.
+2. **Béchamel:** mix milk, flour and the filling.
+3. **Breading:** coat each croquette in flour, egg and breadcrumbs.
+4. **Frying:** fry them for just the right time, not too raw and not burnt.
+5. **Plating:** add the sauce and serve. You are scored on how close you got to the order.
 
-## 🚀 Instalación
+| Counter | Béchamel | Breading |
+| --- | --- | --- |
+| ![Counter](docs/screenshots/counter.jpg) | ![Béchamel](docs/screenshots/bechamel.jpg) | ![Breading](docs/screenshots/breading.jpg) |
 
-1. **Clona o descarga este repositorio** en tu equipo:
+## ✨ Features
 
-```bash
-git clone https://github.com/tuusuario/tu-repositorio.git
-```
-O descarga el archivo .zip del proyecto y extráelo.
+- **Drag and drop** on desktop and **touch** on mobile, with a responsive layout.
+- **Three save slots** with score and creation date, stored in the browser.
+- **Music and sound effects**, with volume settings.
+- **In-game rules** with an animated guide for every station.
 
-2. **Abre una terminal en la carpeta del proyecto.**
+## 🧰 Tech stack
 
-3. **Instala las dependencias necesarias con el siguiente comando:**
+React 19 · React Router · React DnD · React Bootstrap · Vite · GitHub Actions + GitHub Pages
 
-```bash
-npm install
-```
+## 🙋 My contribution
 
-4. **Inicia el proyecto en modo desarrollo:**
+- The **Breading** and **Frying** stations.
+- The **responsive and mobile** version, including the customer's speech bubble on small screens.
+- **Save game persistence:** saving, deleting and settings.
+- The in-game **navigation bar**.
+- This fork: the **GitHub Pages deployment** with its CI workflow.
+
+## ⚡ Run it locally
 
 ```bash
+npm ci
 npm run dev
 ```
 
-## ✅ ¡Listo!
+## 👥 Team
 
-Tu proyecto debería estar corriendo correctamente. Revisa la consola para ver en qué puerto se está ejecutando, usualmente en este proyecto:
-```
-http://localhost:5173/
-```
-
----
-
-🔧 Si tienes problemas o errores al ejecutar el proyecto:
-
-- Asegúrate de tener instalada la versión correcta de Node.js.
-- Elimina la carpeta `node_modules` y el archivo `package-lock.json`, luego vuelve a ejecutar:
-
-```bash
-npm install
-```
+Built with [@AlexanderPalominoUMA](https://github.com/AlexanderPalominoUMA), [@Dalibex](https://github.com/Dalibex), [@JANUEVE5](https://github.com/JANUEVE5) and [@Pablit023](https://github.com/Pablit023).
+Original repository: [AlexanderPalominoUMA/ProyectoInterfaces](https://github.com/AlexanderPalominoUMA/ProyectoInterfaces).
