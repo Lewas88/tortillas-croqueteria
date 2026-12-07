@@ -7,26 +7,26 @@ import "../../styles/CajaStation.css";
 
 // -- Datos de ejemplo --
 const CLIENTS = [
-  { id: "mujer", src: "/images/clientes/mujerIdle.png" },
-  { id: "hombre", src: "/images/clientes/hombreIdle.png" },
+  { id: "mujer", src: "images/clientes/mujerIdle.png" },
+  { id: "hombre", src: "images/clientes/hombreIdle.png" },
 ];
 
 const rellenos = [
-  { nombre: "Jamon", img: "/images/jamon.png" },
-  { nombre: "Pollo", img: "/images/pollo.png" },
-  { nombre: "Espinacas", img: "/images/espinacas.png" },
+  { nombre: "Jamon", img: "images/jamon.png" },
+  { nombre: "Pollo", img: "images/pollo.png" },
+  { nombre: "Espinacas", img: "images/espinacas.png" },
 ];
 
 const tiemposcoccion = [
-  { nombre: "poco hecha", img: "/images/croquetaCruda.png" },
-  { nombre: "Hecha", img: "/images/croquetasBien.png" },
-  { nombre: "Hecha", img: "/images/croquetasQuemada.png" },
+  { nombre: "poco hecha", img: "images/croquetaCruda.png" },
+  { nombre: "Hecha", img: "images/croquetasBien.png" },
+  { nombre: "Hecha", img: "images/croquetasQuemada.png" },
 ];
 
 const salsas = [
-  { nombre: "Ketchup", img: "/images/ketchup.png" },
-  { nombre: "Mayonesa", img: "/images/mayonesa.png" },
-  { nombre: "Alioli", img: "/images/alioli.png" },
+  { nombre: "Ketchup", img: "images/ketchup.png" },
+  { nombre: "Mayonesa", img: "images/mayonesa.png" },
+  { nombre: "Alioli", img: "images/alioli.png" },
 ];
 
 function CajaStation() {

@@ -75,7 +75,7 @@ function EmpanadoStation() {
         aria-label={`Croqueta en fase ${c.fase}`} // Descripción accesible para los lectores de pantalla
       >
         <img
-          src="/images/croquetaBechamel.png"
+          src="images/croquetaBechamel.png"
           alt={`Croqueta fase ${c.fase}`}
           style={{ width: "80%", height: "auto" }}
         />
@@ -86,7 +86,7 @@ function EmpanadoStation() {
     fases.map((fase, index) => (
       <div key={fase} className="caja-wrapper" tabIndex="0" aria-label={`Caja de ${fase}`}>
         <img
-          src={`/images/caja_${fase}.png`}
+          src={`images/caja_${fase}.png`}
           alt={`Caja de ${fase}`}
           className="caja-imagen"
           data-fase={index}
@@ -201,7 +201,7 @@ function EmpanadoStation() {
       <div className="contenido-centro">
         {bechamelTerminada ? (
           <img
-            src="/images/bolBechamel.png"
+            src="images/bolBechamel.png"
             alt="bol de bechamel"
             className="bolBechamel"
             onClick={() => { playEffectByName("ingredient"); generarCroquetas(); }}

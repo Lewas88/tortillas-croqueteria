@@ -129,7 +129,7 @@ function BechamelStation() {
       <div className="station-content">
         {(step === 0 || step === 2) && (
           <img
-            src="/images/bol.png"
+            src="images/bol.png"
             alt="bol"
             ref={bolRef}
             className="position-absolute"
@@ -142,7 +142,7 @@ function BechamelStation() {
             item.visible && (
               <img
                 key={item.id}
-                src={`/images/${item.id}.png`}
+                src={`images/${item.id}.png`}
                 alt={item.id}
                 style={{
                   position: "absolute",
@@ -161,7 +161,7 @@ function BechamelStation() {
 
         {step === 1 && (
           <div className="position-absolute w-100 text-center" style={{ top: "20%" }}>
-            <img src="/images/milkMinigame.gif" alt="Vertiendo leche" className="animation-img" />
+            <img src="images/milkMinigame.gif" alt="Vertiendo leche" className="animation-img" />
             <div className="progress-wrapper">
               <div style={{ width: "50%", margin: "0 auto" }}><ProgressBar now={milkProgress} variant={milkProgress >= 50 && milkProgress <= 60 ? "success" : "danger"} /></div>
             </div>
@@ -188,7 +188,7 @@ function BechamelStation() {
           ingredientItems.map((item) => (
             <img
               key={item.id}
-              src={`/images/${item.id}.png`}
+              src={`images/${item.id}.png`}
               alt={item.id}
               style={{
                 position: "absolute",
@@ -209,13 +209,13 @@ function BechamelStation() {
             <div style={{ position: "relative", display: "inline-block" }}>
               {isMixing ? (
                 <img
-                  src="/images/mezclar.gif"
+                  src="images/mezclar.gif"
                   alt="Mezclar animación"
                   className="animation-img"
                 />
               ) : (
                 <img
-                  src="/images/mezclar_paused.png"
+                  src="images/mezclar_paused.png"
                   alt="Mezclar en pausa"
                   className="animation-img"
                 />

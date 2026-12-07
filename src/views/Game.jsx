@@ -110,7 +110,7 @@ function Game() {
       <Navbar expand="lg" fixed="top" style={{ backgroundColor: "rgba(14, 14, 14, 0.07)" }}>
         <Container>
           <Navbar.Brand>
-            <img className="icon" src="/images/logoInicio.gif" alt="GIF de animación" />
+            <img className="icon" src="images/logoInicio.gif" alt="GIF de animación" />
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" onClick={cambiarNavbar} />
           <Navbar.Collapse id="basic-navbar-nav">
@@ -130,7 +130,7 @@ function Game() {
               ))}
               <Nav.Link onClick={()=> {playEffectByName("click"); openSettings();}} tabIndex="1"><FaGear /> Ajustes</Nav.Link>
               <Nav.Link onClick={()=>{playEffectByName("click");handleShowHelp();}} tabIndex="1"><MdHelp /> Ayuda</Nav.Link>
-              <Nav.Link onClick={()=>{window.location.href = "/";playEffectByName("click");}} tabIndex="1">
+              <Nav.Link onClick={()=>{window.location.href = import.meta.env.BASE_URL;playEffectByName("click");}} tabIndex="1">
                 <FaDoorOpen /> Salir
               </Nav.Link>
 

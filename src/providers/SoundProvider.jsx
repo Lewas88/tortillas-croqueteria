@@ -10,26 +10,26 @@ export const SoundProvider = ({ children }) => {
   const [music, setMusic] = useState(musicVolume);
   const [musicSrc, setMusicSrc] = useState(0);
   const [musicAudio, setMusicAudio] = useState(() => { // Musica global de fondo (ajustable con slider de música)
-    const audio = new Audio("/assets/music/menu.mp3");
+    const audio = new Audio("assets/music/menu.mp3");
     audio.loop = true;
     return audio;
   });
   
   const soundEffectMap = { // Mapa con todos los efectos de sonido (ajustable con slider de efectos)
-    click: "/assets/effectSounds/BotonMenuSound.mp3",
-    newClient: "/assets/effectSounds/newClient.wav",
-    addFlour: "/assets/effectSounds/flour.wav",
-    ingredient: "/assets/effectSounds/ingredient.mp3",
-    mixing: "/assets/effectSounds/mixing.mp3",
-    wrong: "/assets/effectSounds/wrong.wav",
-    ring: "/assets/effectSounds/ring.mp3",
-    harina: "/assets/effectSounds/harina.wav",
-    huevo: "/assets/effectSounds/huevo.wav",
-    pan: "/assets/effectSounds/pan.wav",
-    encenderFreidora: "/assets/effectSounds/EncenderFreidoraSound.mp3",
-    freir: "/assets/effectSounds/FreirSound.mp3",
-    sauce: "/assets/effectSounds/sauce.wav",
-    finish: "/assets/effectSounds/TerminarEmplatadoDineroSound.mp3",
+    click: "assets/effectSounds/BotonMenuSound.mp3",
+    newClient: "assets/effectSounds/newClient.wav",
+    addFlour: "assets/effectSounds/flour.wav",
+    ingredient: "assets/effectSounds/ingredient.mp3",
+    mixing: "assets/effectSounds/mixing.mp3",
+    wrong: "assets/effectSounds/wrong.wav",
+    ring: "assets/effectSounds/ring.mp3",
+    harina: "assets/effectSounds/harina.wav",
+    huevo: "assets/effectSounds/huevo.wav",
+    pan: "assets/effectSounds/pan.wav",
+    encenderFreidora: "assets/effectSounds/EncenderFreidoraSound.mp3",
+    freir: "assets/effectSounds/FreirSound.mp3",
+    sauce: "assets/effectSounds/sauce.wav",
+    finish: "assets/effectSounds/TerminarEmplatadoDineroSound.mp3",
   };
   const [activeEffects, setActiveEffects] = useState({});
 
